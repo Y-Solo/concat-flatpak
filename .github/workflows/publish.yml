@@ -128,5 +128,8 @@ jobs:
             echo "Nothing to commit"
           else
             git commit -m "Update Concat to ${VERSION}"
-            git push
+            # Rebase on any commit pushed while the build was running.
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           fi

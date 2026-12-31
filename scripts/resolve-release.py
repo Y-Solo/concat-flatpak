@@ -135,7 +135,7 @@ def main() -> int:
     version_path.write_text(version + "\n", encoding="utf-8")
 
     metainfo_path = pathlib.Path(args.metainfo)
-    if metainfo_path.exists():
+    if metainfo_path.exists() and version != current:
         metainfo = metainfo_path.read_text(encoding="utf-8")
         today = dt.datetime.now(dt.timezone.utc).date().isoformat()
         release_line = f'    <release version="{version}" date="{today}"/>'
