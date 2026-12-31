@@ -46,29 +46,36 @@ Concat embarque un serveur **MCP** (`concat --mcp`). Depuis un terminal hôte :
 flatpak run --user --command=concat io.github.ysolo.Concat --mcp
 ```
 
-Pour **OpenCode Flatpak**, ajouter dans la config MCP d'OpenCode
-(`~/.var/app/io.github.ysolo.OpenCode/config/opencode/opencode.json` ou la
-config projet) un serveur local qui passe par l'hôte :
+Pour **OpenCode Flatpak** (OpenCode V2 : les serveurs MCP sont sous
+`mcp.servers`), ajouter dans la config d'OpenCode
+(`~/.var/app/io.github.ysolo.OpenCode/config/opencode/opencode.jsonc` ou la
+config projet `opencode.jsonc`) un serveur local qui passe par l'hôte :
 
 ```json
 {
+  "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "concat": {
-      "type": "local",
-      "command": [
-        "/usr/bin/flatpak-spawn",
-        "--host",
-        "/usr/bin/flatpak",
-        "run",
-        "--user",
-        "--command=concat",
-        "io.github.ysolo.Concat",
-        "--mcp"
-      ]
+    "servers": {
+      "concat": {
+        "type": "local",
+        "command": [
+          "/usr/bin/flatpak-spawn",
+          "--host",
+          "/usr/bin/flatpak",
+          "run",
+          "--user",
+          "--command=concat",
+          "io.github.ysolo.Concat",
+          "--mcp",
+          "headless"
+        ]
+      }
     }
   }
 }
 ```
+
+(En OpenCode V1, les serveurs étaient directement sous `mcp` : `"mcp": {"concat": {...}}`.)
 
 - Par défaut `concat --mcp` fonctionne en mode **headless** (l'agent pilote le
   moteur Concat sans fenêtre) ; pour le mode **window** (via la fenêtre
