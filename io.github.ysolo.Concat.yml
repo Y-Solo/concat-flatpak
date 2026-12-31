@@ -1,0 +1,66 @@
+id: io.github.ysolo.Concat
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: concat
+separate-locales: false
+build-options:
+  no-debuginfo: true
+finish-args:
+  # Desktop GUI essentials.
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  # Needed to download local AI models (captions, voices, cutout) on first use.
+  - --share=network
+  # Media folders the editor legitimately opens/saves, plus USB drives.
+  - --filesystem=xdg-videos
+  - --filesystem=xdg-download
+  - --filesystem=xdg-documents
+  - --filesystem=xdg-pictures
+  - --filesystem=xdg-desktop
+  - --filesystem=xdg-music
+  - --filesystem=/run/media
+  # User fonts for titles/captions (read-only).
+  - --filesystem=~/.local/share/fonts:ro
+  - --filesystem=~/.fonts:ro
+modules:
+  - name: concat
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 concat /app/bin/concat
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm644 io.github.ysolo.Concat.desktop /app/share/applications/io.github.ysolo.Concat.desktop
+      - install -Dm644 io.github.ysolo.Concat.metainfo.xml /app/share/metainfo/io.github.ysolo.Concat.metainfo.xml
+      - install -Dm644 io.github.ysolo.Concat.png /app/share/icons/hicolor/512x512/apps/io.github.ysolo.Concat.png
+    sources:
+      # BEGIN concat-deb
+      # Managed by scripts/resolve-release.py from the publish workflow: official
+      # Concat Linux .deb assets, URL + SHA-256 + size pinned.
+      - type: extra-data
+        filename: concat.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/jub0t/Concat/releases/download/v0.2.15/Concat-0.2.15-linux-x86_64.deb
+        sha256: b91563bca038916aa75ad2d2c9abc5006936ca2a98125c0b4543e19b43f8e603
+        size: 161390806
+      - type: extra-data
+        filename: concat.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/jub0t/Concat/releases/download/v0.2.15/Concat-0.2.15-linux-aarch64.deb
+        sha256: e8a3020f5c0a0303ad1af565eb39f161164b933981a006e8894ecc05aa63499e
+        size: 148462544
+      # END concat-deb
+      - type: file
+        path: concat
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: io.github.ysolo.Concat.desktop
+      - type: file
+        path: io.github.ysolo.Concat.metainfo.xml
+      - type: file
+        path: io.github.ysolo.Concat.png

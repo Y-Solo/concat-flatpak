@@ -1,0 +1,5 @@
+#!/bin/sh
+# Launcher for the Concat binary unpacked from the official .deb by apply_extra.
+# The upstream binary finds its bundled libraries (FFmpeg, whisper.cpp, ONNX)
+# through its RPATH ($ORIGIN/lib), so no LD_LIBRARY_PATH is needed.
+exec /app/extra/concat/opt/concat/concat "$@"

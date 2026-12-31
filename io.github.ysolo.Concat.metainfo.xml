@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.ysolo.Concat</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-or-later</project_license>
+  <name>Concat</name>
+  <summary>Free and open-source video editor</summary>
+  <description>
+    <p>Concat is a local-first, open-source video editor: multi-track timeline, captions, effects, transitions, titles, keyframes, background removal and 4K export, with a built-in AI assistant running on your own machine.</p>
+    <p>It also ships an MCP server (concat --mcp) so AI agents such as OpenCode can edit videos through the same engine as the window.</p>
+  </description>
+  <launchable type="desktop-id">io.github.ysolo.Concat.desktop</launchable>
+  <url type="homepage">https://github.com/jub0t/Concat</url>
+  <developer id="io.github.ysolo">
+    <name>Y-Solo personal packaging</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.2.15" date="2026-12-27"/>
+  </releases>
+</component>
